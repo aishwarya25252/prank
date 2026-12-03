@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up | Cardiac Assess</title>
+  <meta name="description" content="Create your Cardiac Assess account to manage appointments, records, and heart-health resources." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/captcha.css" />
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/captcha.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="nav-logo" aria-label="Cardiac Assess home">Cardiac Assess</a>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="signup.html" aria-current="page">Sign Up</a></li>
+        </ul>
+      </nav>
+
+      <button
+        class="nav-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section section-bg" aria-labelledby="signup-form-heading">
+      <div class="container">
+        <div class="signup-layout">
+          <div class="signup-form-col">
+            <div class="section-header">
+              <h2 id="signup-form-heading">Create Your Account</h2>
+              <p>Join Cardiac Assess for personalized heart care, records, and reminders.</p>
+            </div>
+
+            <form class="signup-form" action="#" method="post" novalidate>
+              <div class="form-group">
+                <label for="signup-name">Full Name</label>
+                <input class="form-control" type="text" id="signup-name" name="name" autocomplete="name" required />
+              </div>
+
+              <div class="form-group">
+                <label for="signup-email">Email</label>
+                <input class="form-control" type="email" id="signup-email" name="email" autocomplete="email" required />
+              </div>
+
+              <div class="form-group">
+                <label for="signup-password">Password</label>
+                <input class="form-control" type="password" id="signup-password" name="password" autocomplete="new-password" required />
+              </div>
+
+              <div class="form-group">
+                <label for="signup-confirm-password">Confirm Password</label>
+                <input class="form-control" type="password" id="signup-confirm-password" name="confirm-password" autocomplete="new-password" required />
+              </div>
+
+              <div class="form-group form-group--checkbox">
+                <input type="checkbox" id="signup-terms" name="terms" required />
+                <label for="signup-terms">
+                  I agree to the <a href="#">Terms of Service</a> and
+                  <a href="#">Privacy Policy</a>.
+                </label>
+              </div>
+
+              <!-- Fake reCAPTCHA v2 widget (prank: unsolvable) -->
+              <div class="form-group">
+                <div class="g-recaptcha-widget" id="fake-recaptcha" data-challenge-type="sequence">
+                  <div class="recaptcha-container">
+                    <span class="recaptcha-anchor" role="checkbox" aria-checked="false" aria-label="I'm not a robot" tabindex="0"></span>
+                    <span class="recaptcha-text">I'm not a robot</span>
+                    <div class="recaptcha-logo" aria-hidden="true">
+                      <img src="/images/recaptcha-logo.svg" alt="" />
+                      <span class="recaptcha-logo-text">reCAPTCHA</span>
+                    </div>
+                  </div>
+
+                  <p class="recaptcha-error" role="alert" aria-live="polite" hidden></p>
+
+                  <div class="recaptcha-challenge" hidden>
+                    <div class="challenge-top">
+                      <span class="ct-lead">Select all images with a</span>
+                      <strong class="ct-word">bus</strong>
+                      <span class="ct-sub">Click verify once there are none left.</span>
+                    </div>
+
+                    <div class="challenge-body">
+                      <div class="challenge-grid" id="challenge-grid" role="group" aria-label="Image selection challenge"></div>
+                    </div>
+
+                    <p class="challenge-message" role="alert"></p>
+
+                    <div class="challenge-actions">
+                      <button type="button" class="challenge-cancel">Cancel</button>
+                      <button type="button" class="challenge-verify">Verify</button>
+                    </div>
+                  </div>
+                </div>
+                <input type="hidden" name="recaptcha-response" id="recaptcha-response" value="" />
+                <p class="field-hint">Complete the verification to continue.</p>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Create Account</button>
+              </div>
+              <p class="trust-note">Your data is encrypted and stored securely. HIPAA compliant.</p>
+            </form>
+          </div>
+
+          <div class="signup-side-col">
+            <div class="side-panel">
+              <h2>Why join Cardiac Assess</h2>
+              <p>
+                Create your account to access screening results, book
+                appointments, and manage your heart health in one secure place.
+              </p>
+              <ul class="benefits">
+                <li>Same-day cardiac screening</li>
+                <li>Access your results securely</li>
+                <li>Personalized care from 38+ specialists</li>
+              </ul>
+              <div class="side-image">
+                <img
+                  src="/images/site/nurse_d0d68ad8.jpg"
+                  alt="Nurse wearing a medical mask"
+                  loading="lazy"
+                  width="400"
+                  height="300"
+                />
+              </div>
+              <div class="testimonial-mini">
+                <div class="stars">★★★★★</div>
+                <p>
+                  "The screening was fast and the results were explained
+                  clearly. Highly recommend Cardiac Assess."
+                </p>
+                <cite>Michael R., Patient</cite>
+              </div>
+              <div class="trust-badges-mini" role="list">
+                <span class="badge">HIPAA Compliant</span>
+                <span class="badge">ISO 9001</span>
+                <span class="badge">Secure Payments</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        Cardiac <span>Assess</span>
+        <p class="footer-blurb">
+          Comprehensive cardiac assessments and personalized heart care.
+        </p>
+      </div>
+
+      <nav class="footer-links" aria-label="Quick links">
+        <h3 class="footer-heading">Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="signup.html">Sign Up</a>
+      </nav>
+
+      <nav class="footer-links" aria-label="Services">
+        <h3 class="footer-heading">Services</h3>
+        <a href="#">Heart Checkups</a>
+        <a href="#">Cardiac Monitoring</a>
+        <a href="#">Emergency Care</a>
+      </nav>
+
+      <div class="footer-contact">
+        <h3 class="footer-heading">Contact</h3>
+        <address>
+          123 Heartbeat Avenue, Suite 200<br />
+          Cardio City, CC 12345
+        </address>
+        <p><a href="tel:+15550123456">(555) 012-3456</a></p>
+        <p><a href="mailto:hello@cardiacassess.example">hello@cardiacassess.example</a></p>
+      </div>
+    </div>
+
+    <p class="copyright">&copy; <span id="year">2026</span> Cardiac Assess. All rights reserved.</p>
+    <p class="footer-disclaimer">For demonstration purposes only.</p>
+  </footer>
+</body>
+</html>
