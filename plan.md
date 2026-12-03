@@ -67,3 +67,5 @@ Build a static fake website "Cardiac Health" with:
 - [x] Audio: every Next click (success advance OR fail) now shows the Processing loader, double-click guarded (CoderB done, node check passes)
 - [~] npm/Vite setup: package.json (dev/build/preview), vite.config.js multi-page, images → public/images with /images absolute paths, module scripts, npm install + build + preview verification (CoderA in progress)
 - [x] Signup overflow fixed (fluid minmax cols + 860px stack) and duplicate heading removed — live-verified at 748px (scrollW 733 &lt;= 748)
+- [x] Git: committed everything (Cardiac Assess + Vite) and pushed to origin/main (be02ef9)
+- [x] Mobile header: single row logo left + hamburger right, Get Started hidden, 40px hamburger icon — live-verified at 360px (dropdown stacks, no overflow)
