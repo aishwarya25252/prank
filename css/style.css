@@ -266,21 +266,28 @@ textarea {
 /* Mobile hamburger toggle */
 .nav-toggle {
   display: none;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  border: 1px solid #003366;
+  gap: 5px;
+  border: none;
+  border-radius: 8px;
+  padding: 0.35rem;
+  background: transparent;
+  color: #003366;
+}
+
+.nav-toggle:hover {
+  background: rgba(0, 51, 102, 0.06);
   border-radius: 6px;
-  padding: 0.4rem;
-  background: #ffffff;
 }
 
 .nav-toggle:focus-visible {
   outline: 2px solid #00A896;
   outline-offset: 2px;
+  background: rgba(0, 51, 102, 0.06);
 }
 
 .nav-toggle .bar {
@@ -289,7 +296,12 @@ textarea {
   margin: 0 auto;
   background: #003366;
   border-radius: 1px;
-  transition: transform 0.3s ease, opacity 0.3s ease, background 0.2s ease;
+  transition: transform 0.25s ease, opacity 0.25s ease, background 0.2s ease;
+}
+
+/* Mobile-only Sign Up CTA — hidden on desktop, shown in dropdown <= 960px */
+.nav-cta-mobile {
+  display: none;
 }
 
 /* --- Hero --- */
@@ -462,70 +474,6 @@ textarea {
 
 /* --- Responsive --- */
 @media (max-width: 640px) {
-  .nav-toggle {
-    display: flex;
-  }
-
-  .nav-links {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background: #ffffff;
-    flex-direction: column;
-    align-items: stretch;
-    padding: 1rem;
-    gap: 1rem;
-    border-bottom: 1px solid #e2e8f0;
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.3s ease;
-  }
-
-  .nav-links.open {
-    max-height: 60vh;
-    overflow: visible;
-  }
-
-  .nav-links a {
-    display: block;
-    padding: 0.6rem 0;
-  }
-
-  .header-inner {
-    height: auto;
-    padding: 0.75rem 0;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    position: relative;
-  }
-
-  .header-inner > .nav-logo {
-    order: 1;
-    text-align: left;
-    flex: 1 1 auto;
-    min-width: 0;
-  }
-
-  .header-inner > nav {
-    order: 3;
-  }
-
-  .header-inner > .btn-primary {
-    display: none;
-  }
-
-  .header-inner > .nav-toggle {
-    order: 2;
-    margin-left: auto;
-    align-self: center;
-    flex: 0 0 auto;
-  }
-
   .footer-inner {
     grid-template-columns: 1fr;
     gap: 2rem;
@@ -1123,5 +1071,137 @@ textarea {
   }
   .footer-brand {
     grid-column: 1;
+  }
+}
+
+/* ========================================
+   Header — Mobile / Tablet (<= 960px)
+   ======================================== */
+@media (max-width: 960px) {
+  .site-header {
+    height: 60px;
+    overflow: visible;
+  }
+
+  .header-inner {
+    height: 60px;
+    position: relative;
+    padding: 0 1rem;
+    gap: 0;
+  }
+
+  /* Hide desktop CTA in the mobile bar */
+  .header-inner > .btn-primary {
+    display: none;
+  }
+
+  /* Hamburger shows on mobile/tablet */
+  .nav-toggle {
+    display: flex;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-left: auto;
+    align-self: center;
+    flex: 0 0 auto;
+  }
+
+  /* Nav links become an absolute dropdown panel under the header */
+  #nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.75rem 1rem 1rem;
+    margin: 0;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.12);
+    z-index: 200;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.25s ease, opacity 0.25s ease;
+  }
+
+  #nav-links.open {
+    max-height: 60vh;
+    opacity: 1;
+    overflow: visible;
+  }
+
+  /* Dropdown link rows */
+  #nav-links li {
+    margin: 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  }
+
+  #nav-links li:last-child {
+    border-bottom: none;
+  }
+
+  #nav-links a {
+    display: block;
+    padding: 0.75rem 0;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #1a1a2e;
+    text-decoration: none;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  #nav-links a:hover,
+  #nav-links a:focus-visible {
+    color: #00A896;
+    background: rgba(0, 168, 150, 0.06);
+    border-radius: 6px;
+  }
+
+  #nav-links a[aria-current="page"] {
+    color: #00A896;
+    font-weight: 600;
+  }
+
+  /* Mobile-only Sign Up CTA button at bottom of dropdown */
+  .nav-cta-mobile {
+    display: block;
+    width: 100%;
+    padding: 0.875rem 1rem;
+    margin-top: 0.5rem;
+    text-align: center;
+    border-radius: 8px;
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .nav-cta-mobile:hover,
+  .nav-cta-mobile:focus-visible {
+    color: #ffffff;
+    background: #00A896;
+    text-decoration: none;
+  }
+
+  /* Hamburger → X animation when open */
+  .nav-toggle[aria-expanded="true"] .bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .nav-toggle[aria-expanded="true"] .bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-toggle[aria-expanded="true"] .bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* Soft header shadow when menu is open (progressive enhancement) */
+  .site-header:has(#nav-links.open) {
+    box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.1);
   }
 }

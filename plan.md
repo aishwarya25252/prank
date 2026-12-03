@@ -69,3 +69,4 @@ Build a static fake website "Cardiac Health" with:
 - [x] Signup overflow fixed (fluid minmax cols + 860px stack) and duplicate heading removed — live-verified at 748px (scrollW 733 &lt;= 748)
 - [x] Git: committed everything (Cardiac Assess + Vite) and pushed to origin/main (be02ef9)
 - [x] Mobile header: single row logo left + hamburger right, Get Started hidden, 40px hamburger icon — live-verified at 360px (dropdown stacks, no overflow)
+- [~] Header redesign v2: polished top bar, collapse at 960px, animated X hamburger, full-width dropdown with Sign Up CTA, no overflow 320-1024 (CoderA in progress)
