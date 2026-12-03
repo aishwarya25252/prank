@@ -1113,12 +1113,11 @@
     }
 
     // Called when the ball reaches the goal cell. No longer auto-advances: it
-    // just records that the exit was reached and asks the user to click Verify.
-    // Continued dragging stays allowed (the guard only prevents repeat hints).
+    // just records that the exit was reached; the user must then click Verify.
+    // Continued dragging stays allowed (the guard only prevents repeat work).
     function onMazeGoal() {
       if (mazeReached) return;
       mazeReached = true;
-      setStatus(messageEl, "Reached the exit! Click Verify to continue.", true);
     }
 
     function mazePointerPos(e) {

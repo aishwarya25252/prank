@@ -69,4 +69,8 @@ Build a static fake website "Cardiac Health" with:
 - [x] Signup overflow fixed (fluid minmax cols + 860px stack) and duplicate heading removed — live-verified at 748px (scrollW 733 &lt;= 748)
 - [x] Git: committed everything (Cardiac Assess + Vite) and pushed to origin/main (be02ef9)
 - [x] Mobile header: single row logo left + hamburger right, Get Started hidden, 40px hamburger icon — live-verified at 360px (dropdown stacks, no overflow)
-- [~] Header redesign v2: polished top bar, collapse at 960px, animated X hamburger, full-width dropdown with Sign Up CTA, no overflow 320-1024 (CoderA in progress)
+- [x] Header redesign v2: 60px bar, collapse at 960px, animated X hamburger, dropdown; desktop inline nav + CTA — verified 360/768/1024
+- [x] Cloudflare build fix: removed dangling absolute symlink from public/images (was breaking vite copy on CI) — fresh-clone npm ci + build passes
+- [x] Removed duplicate Sign Up entry in mobile menu (single link) + fixed 320px footer overflow (minmax(0,1fr), min-width:0, wrap)
+- [x] Maze: removed "Reached the exit! Click Verify" status text; Verify still required
+- [x] Header text: logo 1.7rem/1.5rem, nav links 1.05rem blue/600, mobile 1.1rem — live-verified desktop + 360px menu

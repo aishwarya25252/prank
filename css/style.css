@@ -145,10 +145,10 @@ textarea {
 }
 
 .nav-logo {
-  font-size: 1.5rem;
+  font-size: 1.7rem;
   font-weight: 800;
   color: #003366;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.2px;
   white-space: nowrap;
 }
 
@@ -166,9 +166,9 @@ textarea {
 }
 
 .nav-links a {
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: #475569;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #003366;
   padding: 0.4rem 0;
   position: relative;
   white-space: nowrap;
@@ -297,11 +297,6 @@ textarea {
   background: #003366;
   border-radius: 1px;
   transition: transform 0.25s ease, opacity 0.25s ease, background 0.2s ease;
-}
-
-/* Mobile-only Sign Up CTA — hidden on desktop, shown in dropdown <= 960px */
-.nav-cta-mobile {
-  display: none;
 }
 
 /* --- Hero --- */
@@ -475,8 +470,18 @@ textarea {
 /* --- Responsive --- */
 @media (max-width: 640px) {
   .footer-inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
+  }
+  .footer-inner > * {
+    min-width: 0;
+  }
+  .footer-contact address,
+  .footer-contact p,
+  .footer-blurb,
+  .footer-links a {
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 
   .footer-links {
@@ -1066,8 +1071,18 @@ textarea {
     padding: 4rem 1rem 3rem;
   }
   .footer-inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
+  }
+  .footer-inner > * {
+    min-width: 0;
+  }
+  .footer-contact address,
+  .footer-contact p,
+  .footer-blurb,
+  .footer-links a {
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
   .footer-brand {
     grid-column: 1;
@@ -1132,6 +1147,11 @@ textarea {
     overflow: visible;
   }
 
+  /* Mobile logo — readable but fits the 60px bar */
+  .header-inner > .nav-logo {
+    font-size: 1.5rem;
+  }
+
   /* Dropdown link rows */
   #nav-links li {
     margin: 0;
@@ -1145,9 +1165,9 @@ textarea {
   #nav-links a {
     display: block;
     padding: 0.75rem 0;
-    font-size: 1rem;
-    font-weight: 500;
-    color: #1a1a2e;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #003366;
     text-decoration: none;
     text-align: left;
     white-space: nowrap;
@@ -1165,26 +1185,6 @@ textarea {
   #nav-links a[aria-current="page"] {
     color: #00A896;
     font-weight: 600;
-  }
-
-  /* Mobile-only Sign Up CTA button at bottom of dropdown */
-  .nav-cta-mobile {
-    display: block;
-    width: 100%;
-    padding: 0.875rem 1rem;
-    margin-top: 0.5rem;
-    text-align: center;
-    border-radius: 8px;
-    color: #ffffff;
-    font-weight: 600;
-    text-decoration: none;
-  }
-
-  .nav-cta-mobile:hover,
-  .nav-cta-mobile:focus-visible {
-    color: #ffffff;
-    background: #00A896;
-    text-decoration: none;
   }
 
   /* Hamburger → X animation when open */
